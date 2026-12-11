@@ -1,5 +1,5 @@
 package pro.sky.EmployeeBookForMockito.exception;
 
-public class EmployeeExceptionHandler {
+public class EmployeeBookExceptionHandler {
 
 }

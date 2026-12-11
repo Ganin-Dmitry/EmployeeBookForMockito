@@ -7,7 +7,9 @@ import pro.sky.EmployeeBookForMockito.exception.EmployeeNotFoundException;
 import pro.sky.EmployeeBookForMockito.exception.EmployeeStorageIsFullException;
 import pro.sky.EmployeeBookForMockito.model.Employee;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -75,6 +77,22 @@ public class EmployeeServiceImpl implements EmployeeService{
             fullMap = fullMap + employee.toString();
         }
         return fullMap;
+    }
+
+    @Override
+    public List<Employee> getEmployeesByDepartment(Integer id) {
+        List<Employee> employeeList = new ArrayList<>();
+        for (Employee employee : employeeMap.values()) {
+            if (employee.getDepartment() == id) {
+                employeeList.add(employee);
+            }
+        }
+        return employeeList;
+    }
+
+    @Override
+    public Map<Integer, Employee> getEmployeeMap() {
+        return this.employeeMap;
     }
 
     private boolean checkEmployeeInStorage (Employee employee) {
