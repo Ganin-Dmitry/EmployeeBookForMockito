@@ -1,8 +1,17 @@
 package pro.sky.EmployeeBookForMockito.service;
 
+import org.springframework.stereotype.Service;
+import pro.sky.EmployeeBookForMockito.exception.EmployeeNotFoundException;
 import pro.sky.EmployeeBookForMockito.model.Employee;
 
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static pro.sky.EmployeeBookForMockito.model.Employee.getValueById;
+
+@Service
 public class DepartmentServiceImpl implements DepartmentService {
+
     private final EmployeeService employeeService;
 
     public DepartmentServiceImpl (EmployeeService employeeService) {
@@ -10,51 +19,40 @@ public class DepartmentServiceImpl implements DepartmentService {
     }
 
     @Override
-    public String getListEmployeesByDepartment(Integer id) {
-        String listEmployees = "";
-        for (Employee employee : employeeService.getEmployeesByDepartment(id)) {
-            listEmployees = listEmployees + employee.toString();
-        }
-        return listEmployees;
+    public List<Employee> getListEmployeesByDepartment(Integer departmentId) {
+        return employeeService.getEmployeeList().stream()
+                .filter(employee -> employee.getDepartment().equals(getValueById(departmentId)))
+                .collect(Collectors.toList());
     }
 
     @Override
-    public Integer getMaxSalaryByDepartment(Integer id) {
-        Integer maxSalary = 0;
-        for (Employee employee : employeeService.getEmployeesByDepartment(id)) {
-            if (employee.getWage() > maxSalary) {
-                maxSalary = employee.getWage();
-            }
-        }
-        return maxSalary;
+    public Employee getMaxSalaryByDepartment(Integer departmentId) {
+        Optional<Employee> maxSalaryEmployee = getListEmployeesByDepartment(departmentId).stream()
+                .max(Comparator.comparingInt(Employee :: getSalary));
+        return maxSalaryEmployee.orElseThrow(EmployeeNotFoundException::new);
     }
 
     @Override
-    public Integer getMinSalaryByDepartment(Integer id) {
-        Integer minSalary = 2147483647;
-        for (Employee employee : employeeService.getEmployeesByDepartment(id)) {
-            if (employee.getWage() < minSalary) {
-                minSalary = employee.getWage();
-            }
-        }
-        return minSalary;
+    public Employee getMinSalaryByDepartment(Integer departmentId) {
+        Optional<Employee> maxSalaryEmployee = getListEmployeesByDepartment(departmentId).stream()
+                .min(Comparator.comparingInt(Employee :: getSalary));
+        return maxSalaryEmployee.orElseThrow(EmployeeNotFoundException::new);
     }
 
     @Override
-    public Integer getSumSalaryByDepartment(Integer id) {
-        Integer sumSalary = 0;
-        for (Employee employee : employeeService.getEmployeesByDepartment(id)) {
-            sumSalary += employee.getWage();
-        }
-        return sumSalary;
+    public Integer getSumSalaryByDepartment(Integer departmentId) {
+        return getListEmployeesByDepartment(departmentId).stream()
+                .mapToInt(Employee:: getSalary)
+                .sum();
     }
 
     @Override
-    public String getListAllEmployeesByDepartment() {
-        return "Работники отдела управления:\n" + getListEmployeesByDepartment(1) + "\n" +
-                "Работники отдела HR:\n" + getListEmployeesByDepartment(2) + "\n" +
-                "Работник отдела разработки:\n" + getListEmployeesByDepartment(3) + "\n" +
-                "Работники отдела тестировки:\n" + getListEmployeesByDepartment(4) + "\n" +
-                "Работники отдела системного администрирования:\n" + getListEmployeesByDepartment(5);
+    public Map<Integer, List<Employee>> getAllEmployeesMap() {
+        Map<Integer, List<Employee>> employeeMap = new HashMap<>();
+        for (int i = 1; i < 6; i++) {
+            employeeMap.put(i, getListEmployeesByDepartment(i));
+        }
+        return employeeMap;
     }
+
 }

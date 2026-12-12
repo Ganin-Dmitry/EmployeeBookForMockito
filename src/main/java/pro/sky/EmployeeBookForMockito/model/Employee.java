@@ -4,19 +4,22 @@ import java.util.Objects;
 
 public class Employee {
 
-    private Integer countId = 0;
+    private final String firstName;
+    private final String lastName;
+    private Integer salary;
+    private final String department;
+    private final Integer id;
 
-    private String firstName;
-    private String lastName;
-    private Integer wage;
-    private Integer department;
-    private Integer id;
+    private Integer countId = 1;
 
-    public Employee(String firstName, String lastName, Integer wage, Integer department) {
+    public Employee(String firstName,
+                    String lastName,
+                    Integer salary,
+                    Integer departmentId) {
         this.firstName = firstName;
         this.lastName = lastName;
-        this.wage = wage;
-        this.department = department;
+        this.salary = salary;
+        this.department = getValueById(departmentId);
         this.id = countId;
         countId++;
     }
@@ -25,32 +28,20 @@ public class Employee {
         return firstName;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
     public String getLastName() {
         return lastName;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public Integer getSalary() {
+        return salary;
     }
 
-    public Integer getWage() {
-        return wage;
+    public void setSalary(Integer salary) {
+        this.salary = salary;
     }
 
-    public void setWage(Integer wage) {
-        this.wage = wage;
-    }
-
-    public Integer getDepartment() {
+    public String getDepartment() {
         return department;
-    }
-
-    public void setDepartment(Integer department) {
-        this.department = department;
     }
 
     public Integer getId() {
@@ -77,7 +68,7 @@ public class Employee {
 
     @Override
     public int hashCode() {
-        return Objects.hash(countId, firstName, lastName, wage, department, id);
+        return Objects.hash(firstName, lastName, salary, department);
     }
 
     @Override
@@ -85,8 +76,9 @@ public class Employee {
         return "========================================\n" +
                 "ID: " + this.getId() + "\n" +
                 "Имя: " + this.getFirstName() + " " + this.getLastName() + "\n" +
-                "ЗП: " + this.getWage() + "\n" +
-                "Отдел: " + getValueById(this.id) + "\n" +
+                "ЗП: " + this.getSalary() + "\n" +
+                "Отдел: " + this.getDepartment() + "\n" +
                 "========================================\n";
     }
+
 }

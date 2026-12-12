@@ -28,4 +28,10 @@ public class EmployeeBookExceptionHandler {
         System.out.println("Не существует такого отдела");
         return "Не существует такого отдела";
     }
+
+    @ExceptionHandler(NullPointerException.class)
+    public String nullPointer () {
+        System.out.println("Аргументы поданы с ошибкой");
+        return "Аргументы поданы с ошибкой";
+    }
 }

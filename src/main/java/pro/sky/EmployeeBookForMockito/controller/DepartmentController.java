@@ -4,11 +4,16 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import pro.sky.EmployeeBookForMockito.model.Employee;
 import pro.sky.EmployeeBookForMockito.service.DepartmentService;
+
+import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/department")
 public class DepartmentController {
+
     private final DepartmentService service;
 
     public DepartmentController (DepartmentService service) {
@@ -16,27 +21,28 @@ public class DepartmentController {
     }
 
     @GetMapping("/{id}/employees")
-    public String printListByDepartment (@PathVariable Integer id) {
+    public List<Employee> getEmployeesInDepartment (@PathVariable Integer id) {
         return service.getListEmployeesByDepartment(id);
     }
 
     @GetMapping("/{id}/salary/sum")
-    public String getSumSalaryByDepartment (@PathVariable Integer id) {
-        return service.getSumSalaryByDepartment(id).toString();
+    public Integer getSumSalary (@PathVariable Integer id) {
+        return service.getSumSalaryByDepartment(id);
     }
 
     @GetMapping("/{id}/salary/max")
-    public String getMaxSalaryByDepartment (@PathVariable Integer id) {
-        return service.getMaxSalaryByDepartment(id).toString();
+    public Employee getMaxSalary (@PathVariable Integer id) {
+        return service.getMaxSalaryByDepartment(id);
     }
 
     @GetMapping("/{id}/salary/min")
-    public String getMinSalaryByDepartment (@PathVariable Integer id) {
-        return service.getMinSalaryByDepartment(id).toString();
+    public Employee getMinSalary (@PathVariable Integer id) {
+        return service.getMinSalaryByDepartment(id);
     }
 
     @GetMapping("/employees")
-    public String printListAllEmployeesByDepartment () {
-        return service.getListAllEmployeesByDepartment();
+    public Map<Integer, List<Employee>> getAllEmployeesByDepartments () {
+        return service.getAllEmployeesMap();
     }
+
 }
