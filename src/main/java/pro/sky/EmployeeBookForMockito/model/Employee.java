@@ -7,21 +7,20 @@ public class Employee {
     private final String firstName;
     private final String lastName;
     private Integer salary;
-    private final String department;
+    private final Integer department;
     private final Integer id;
 
-    private Integer countId = 1;
+    private static Integer countId = 1;
 
     public Employee(String firstName,
                     String lastName,
                     Integer salary,
-                    Integer departmentId) {
+                    Integer department) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.salary = salary;
-        this.department = getValueById(departmentId);
-        this.id = countId;
-        countId++;
+        this.department = department;
+        this.id = countId++;
     }
 
     public String getFirstName() {
@@ -40,23 +39,12 @@ public class Employee {
         this.salary = salary;
     }
 
-    public String getDepartment() {
+    public Integer getDepartment() {
         return department;
     }
 
     public Integer getId() {
         return id;
-    }
-
-    public static String getValueById(Integer id) {
-        return switch (id) {
-            case 1 -> "Управление";
-            case 2 -> "HR";
-            case 3 -> "Разработка";
-            case 4 -> "Тестировка";
-            case 5 -> "Системное администрирование";
-            default -> "Error";
-        };
     }
 
     @Override
@@ -68,17 +56,7 @@ public class Employee {
 
     @Override
     public int hashCode() {
-        return Objects.hash(firstName, lastName, salary, department);
-    }
-
-    @Override
-    public String toString() {
-        return "========================================\n" +
-                "ID: " + this.getId() + "\n" +
-                "Имя: " + this.getFirstName() + " " + this.getLastName() + "\n" +
-                "ЗП: " + this.getSalary() + "\n" +
-                "Отдел: " + this.getDepartment() + "\n" +
-                "========================================\n";
+        return Objects.hash(firstName, lastName);
     }
 
 }

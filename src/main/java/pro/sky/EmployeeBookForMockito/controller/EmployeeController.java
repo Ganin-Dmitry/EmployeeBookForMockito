@@ -22,9 +22,9 @@ public class EmployeeController {
     @GetMapping("/add")
     public Employee addEmployee (@RequestParam (required = false) String firstName,
                                @RequestParam (required = false) String lastName,
-                               @RequestParam (required = false) Integer wage,
+                               @RequestParam (required = false) Integer salary,
                                @RequestParam (required = false) Integer department) {
-        return service.addEmployee(firstName, lastName, wage, department);
+        return service.addEmployee(firstName, lastName, salary, department);
     }
 
     @GetMapping("/find")

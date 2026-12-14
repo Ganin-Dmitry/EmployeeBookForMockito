@@ -25,6 +25,12 @@ public class EmployeeBookExceptionHandler {
 
     @ExceptionHandler(IllegalArgumentException.class)
     public String illegalArgument () {
+        System.out.println("В именах присутствуют запрещенные символы");
+        return "В именах присутствуют запрещенные символы";
+    }
+
+    @ExceptionHandler(IllegalDepartmentIdException.class)
+    public String illegalDepartmentId () {
         System.out.println("Не существует такого отдела");
         return "Не существует такого отдела";
     }

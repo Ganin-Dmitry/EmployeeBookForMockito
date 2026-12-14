@@ -2,12 +2,11 @@ package pro.sky.EmployeeBookForMockito.service;
 
 import org.springframework.stereotype.Service;
 import pro.sky.EmployeeBookForMockito.exception.EmployeeNotFoundException;
+import pro.sky.EmployeeBookForMockito.exception.IllegalDepartmentIdException;
 import pro.sky.EmployeeBookForMockito.model.Employee;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
-import static pro.sky.EmployeeBookForMockito.model.Employee.getValueById;
 
 @Service
 public class DepartmentServiceImpl implements DepartmentService {
@@ -20,8 +19,11 @@ public class DepartmentServiceImpl implements DepartmentService {
 
     @Override
     public List<Employee> getListEmployeesByDepartment(Integer departmentId) {
+        if (departmentId > 5 || departmentId < 1) {
+            throw new IllegalDepartmentIdException();
+        }
         return employeeService.getEmployeeList().stream()
-                .filter(employee -> employee.getDepartment().equals(getValueById(departmentId)))
+                .filter(employee -> employee.getDepartment().equals(departmentId))
                 .collect(Collectors.toList());
     }
 
